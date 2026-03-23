@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { askAI, getSensorLabel, getSensorUnit } from '@/lib/api'
+import { askAI, getSensorLabel, getSensorUnit, type SensorReading } from '@/lib/api'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { useFarm } from '@/contexts/FarmContext'
 import { 
@@ -78,18 +78,18 @@ export default function AgriBot() {
         console.error('Failed to parse chat history', e)
         setMessages([{
           role: 'ai',
-          text: t('agribod.welcome'),
+          text: t('agribot.welcome'),
           timestamp: new Date(),
         }])
       }
     } else {
       setMessages([{
         role: 'ai',
-        text: t('agribod.welcome'),
+        text: t('agribot.welcome'),
         timestamp: new Date(),
       }])
     }
-  }, [])
+  }, [farm?.zones, t])
 
   const initializeWelcome = () => {
     const hour = new Date().getHours()

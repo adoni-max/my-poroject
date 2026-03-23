@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useMemo, useRef } from 'react'
+import Image from 'next/image'
 import { 
   ShieldAlert, 
   Search, 
@@ -162,7 +163,7 @@ export default function CropHealthPage() {
               <div className="flex flex-col md:flex-row items-center gap-10">
                   <div className="w-48 h-48 rounded-full border-4 border-[#10b981] border-dashed p-2 flex items-center justify-center relative overflow-hidden">
                      {uploadedImage ? (
-                        <img src={uploadedImage} alt="Uploaded crop" className="w-full h-full object-cover rounded-full" />
+                        <Image src={uploadedImage} alt="Uploaded crop} fill className="object-cover rounded-full" />
                      ) : (
                         <div className={`w-full h-full bg-[#10b981]/10 rounded-full flex items-center justify-center ${isScanning ? 'animate-pulse' : ''}`}>
                            <Scan className={`w-16 h-16 text-[#10b981] ${isScanning ? 'scale-110' : ''} transition-transform`} />

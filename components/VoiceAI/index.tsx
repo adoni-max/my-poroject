@@ -162,7 +162,7 @@ export default function VoiceAI({ onClose }: VoiceAIProps) {
 
     recogRef.current = recognition
     recognition.start()
-  }, [supported, transcript, speak, stopSpeaking])
+  }, [supported, transcript, speak, stopSpeaking, farm?.zones])
 
   const stopListening = useCallback(() => {
     recogRef.current?.stop()
