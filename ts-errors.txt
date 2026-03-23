@@ -1,0 +1,4 @@
+app/dashboard/page.tsx(195,17): error TS2304: Cannot find name 'RefreshCcw'.
+app/dashboard/sensors/page.tsx(118,13): error TS2304: Cannot find name 'toast'.
+app/dashboard/sensors/page.tsx(265,73): error TS2353: Object literal may only specify known properties, and 'shadow' does not exist in type '((props: ActiveDotProps) => ReactNode) | Partial<ActiveDotProps> | ReactElement<SVGProps<SVGElement>, string | JSXElementConstructor<...>>'.
+components/HeroSection/index.tsx(193,17): error TS2304: Cannot find name 'Crosshair'.

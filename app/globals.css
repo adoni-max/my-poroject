@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 25, 28, 28;
+  --background-start-rgb: 248, 250, 249;
+  --background-end-rgb: 248, 250, 249;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: rgb(var(--background-start-rgb));
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(85, 140, 90, 0.3);
+  color: white;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #0f5238 0%, #2d6a4f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.primary-gradient {
+  background: linear-gradient(135deg, #0f5238 0%, #2d6a4f 100%);
+}
+
+.glass-morphism {
+  background: rgba(248, 250, 249, 0.7);
+  backdrop-filter: blur(12px);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, rgba(45, 106, 79, 0.08) 0%, rgba(15, 82, 56, 0.02) 100%);
+}
+
+/* Scrollbar utilities */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 4px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: #f2f4f3; border-radius: 100px; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #b3cdbd; border-radius: 100px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #0f5238; }
+
+/* AgriBot chat window animation */
+@keyframes animate-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: animate-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* Slow spin for AI loading indicator */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 3s linear infinite; }
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
+}
+
+
+/* Global Transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom Scrollbar for entire page */
+html::-webkit-scrollbar {
+  width: 8px;
+}
+
+html::-webkit-scrollbar-track {
+  background: #f8faf9;
+}
+
+html::-webkit-scrollbar-thumb {
+  background: #b3cdbd;
+  border-radius: 10px;
+  border: 2px solid #f8faf9;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: #0f5238;
+}
+
+/* Custom Selection */
+::selection {
+  background: rgba(16, 185, 129, 0.2);
+  color: #0f5238;
+}
